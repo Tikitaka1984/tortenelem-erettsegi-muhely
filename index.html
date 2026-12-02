@@ -677,6 +677,9 @@ html[data-app-theme="light"] .annotation-toolbar{background:rgba(245,248,251,.92
 @media(max-width:800px){.annotation-toolbar{padding:6px 8px;gap:6px;overflow:hidden}.annotation-toolbar__label{display:none}.annotation-tools{width:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}.annotation-tool{width:100%;padding:0 6px}.annotation-status{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.materials-list{grid-template-columns:1fr}.materials-controls{grid-template-columns:1fr}.material-counts{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:430px){.annotation-tool__label{font-size:9.5px}.annotation-dialog{width:calc(100vw - 18px);max-height:calc(100dvh - 18px)}.annotation-dialog__head{padding:18px 16px 8px}.annotation-dialog__body{padding:10px 16px 18px}.annotation-dialog__actions{justify-content:stretch}.annotation-action{flex:1}.annotation-action.danger{flex-basis:100%;margin:0}.material-count{padding:10px 8px}.material-count strong{font-size:22px}}
 
+a.practice-entry{text-decoration:none}
+.dashboard-actions .practice-entry{display:inline-flex;align-items:center}
+@media(max-width:800px){.sidebar-tools .practice-entry{grid-column:1/-1;margin:0}.sidebar-tools .practice-entry span:last-child{display:inline}}
 </style>
 </head>
 <body>
@@ -700,6 +703,7 @@ html[data-app-theme="light"] .annotation-toolbar{background:rgba(245,248,251,.92
     <div class="sidebar-tools">
       <button class="sidebar-home" id="sidebarHome" type="button" title="Kilépés a kurzusból és vissza a kezdőoldalra"><span class="sidebar-home__icon" aria-hidden="true">←</span><span>Kezdőoldal / kilépés</span></button>
       <div class="search-wrap"><input class="course-search" id="courseSearch" type="search" autocomplete="off" placeholder="Kurzus keresése…" aria-label="Kurzus keresése"></div>
+      <a class="sidebar-home practice-entry" href="/gyakorlas/#bank"><span class="sidebar-home__icon" aria-hidden="true">✓</span><span>Feladatbank</span></a>
       <div class="list-caption"><span>Kurzusok</span><span class="course-count" id="courseCount">33 / 33</span></div>
     </div>
     <nav class="course-list" id="courseList" aria-label="Kurzusok kronologikus sorrendben"></nav>
@@ -751,6 +755,7 @@ html[data-app-theme="light"] .annotation-toolbar{background:rgba(245,248,251,.92
                 <div class="dashboard-actions">
                   <button class="dash-primary" id="continueButton" type="button">Kezdés az első kurzussal</button>
                   <button class="dash-secondary" id="browseFavorites" type="button">Megjelölt kurzusok</button>
+                  <a class="dash-secondary practice-entry" href="/gyakorlas/#bank">Feladatbank</a>
                   <button class="dash-secondary install-app" id="installApp" type="button" hidden>Telepítés</button>
                 </div>
                 <div class="storage-note" id="storageNote">Vendégmódban a haladás ezen a böngészőn, helyben mentődik.</div>

@@ -12,6 +12,7 @@ const accountButton=byId('accountButton');
 const IMPORT_PREFIX='tortenelem-erettsegi-muhely-import-decision-v1:';
 const SDK_URL='./vendor/supabase.min.js';
 const PROGRESS_COLUMNS='course_id,progress_percent,status,section_id,scroll_position,favorite,favorite_updated_at,last_opened_at,client_updated_at,updated_at,completed_at';
+const practiceRequested=new URLSearchParams(location.search).get('gyakorlas')==='1';
 
 let client=null;
 let cloudConfig=null;
@@ -182,13 +183,20 @@ async function loadProfile(user){
   result=await client.from('profiles').upsert({user_id:user.id,display_name:fallback},{onConflict:'user_id'}).select('display_name').single();
   if(result.error)throw result.error;return result.data;
 }
+function continueToPractice(event){
+  if(!practiceRequested||event==='PASSWORD_RECOVERY')return;
+  if(currentUser)location.replace('/gyakorlas/#bank');
+  else window.TEM_CLOUD.openAuth();
+}
 async function applySession(session,event){
   const revision=++sessionRevision;
   if(!session?.user){
     activeImport?.finish(null);
     currentUser=null;currentProfile=null;currentAccessToken=null;pendingCourseIds.clear();clearTimeout(syncTimer);
     await window.TEM_ANNOTATIONS?.setSession?.(null);
-    updateAccountUi();app.setState(app.loadState(app.guestStorageKey),app.guestStorageKey);return;
+    updateAccountUi();app.setState(app.loadState(app.guestStorageKey),app.guestStorageKey);
+    continueToPractice(event);
+    return;
   }
   currentUser=session.user;currentAccessToken=session.access_token||null;
   const annotationsReady=window.TEM_ANNOTATIONS?.setSession?.({client,user:currentUser})||Promise.resolve();
@@ -215,6 +223,7 @@ async function applySession(session,event){
   }catch(error){
     console.warn('Cloud session setup failed',error);setSyncStatus(friendlyError(error,'sync'),'error');updateAccountUi('A felhőben tárolt haladás most nem tölthető be. A helyi adataid továbbra is használhatók.');
   }
+  if(revision===sessionRevision)continueToPractice(event);
 }
 
 async function refreshCloudProgress(){

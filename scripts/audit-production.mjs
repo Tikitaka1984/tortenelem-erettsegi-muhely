@@ -16,6 +16,9 @@ const imageFiles = fs.readdirSync(path.join(root, "images"))
   .sort();
 const meta = JSON.parse(read("course-meta.json"));
 const manifest = JSON.parse(read("manifest.webmanifest"));
+const proxiedPaths = new Set((JSON.parse(read("vercel.json")).rewrites ?? [])
+  .filter(rule => rule.destination.startsWith("https://"))
+  .map(rule => rule.source));
 const courses = Array.isArray(meta) ? meta : meta.courses;
 
 if (imageFiles.length !== 62) fail.push(`Képfájlok száma: ${imageFiles.length}`);
@@ -57,7 +60,7 @@ for (const htmlFile of htmlFiles) {
     const target = clean.startsWith("/")
       ? path.join(root, clean.slice(1))
       : path.resolve(root, path.dirname(htmlFile), clean);
-    if (!fs.existsSync(target)) brokenReferences.push(`${htmlFile} -> ${reference}`);
+    if (!fs.existsSync(target) && !proxiedPaths.has(clean)) brokenReferences.push(`${htmlFile} -> ${reference}`);
   }
   while ((match = cssReferencePattern.exec(html))) {
     const reference = match[1].trim();
